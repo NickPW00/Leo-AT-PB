@@ -3,11 +3,11 @@ from bloom_filter import BloomFilter
 
 class Sist_Vigilancia_Digital():
     def __init__(self, n, p):
-        self.bf = BloomFilter.via_itens_probabilidades(n, p)
+        self.bf = BloomFilter.via_itens_probabilidade(n, p)
         self.consultas_feitas = []
         self.historico_preliminar = []
         self.quant_consultas = 0
-        self.quant_verific_definitvas = 0
+        self.quant_verific_definitivas = 0
         self.quant_alarmes_falsos = 0
 
 
@@ -27,10 +27,10 @@ class Sist_Vigilancia_Digital():
         if resultado_preliminar: # Só consulta banco se resultado preliminar vier True
             is_item_no_historico = item in self.historico_preliminar
 
-            quant_verific_definitivas += 1
+            self.quant_verific_definitivas += 1
             consulta_preliminar = "POSSIVELMENTE_CONHECIDO"
 
-            quant_alarmes_falsos += 1 if is_item_no_historico else 0
+            self.quant_alarmes_falsos += 0 if is_item_no_historico else 1
             consulta_banco = "ENCONTRADO" if is_item_no_historico else "NAO_ENCONTRADO"
 
         resultado_consulta = [item, consulta_preliminar, consulta_banco]
