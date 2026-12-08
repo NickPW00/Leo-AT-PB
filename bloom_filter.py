@@ -1,6 +1,5 @@
 from math import ceil, log
-
-from palavras import palavras_diferentes, palavras_inseridas
+import mmh3
 
 class BloomFilter():
     # m = número de bits no filtro / k = numero de hashes
@@ -17,10 +16,10 @@ class BloomFilter():
 
 
     def _gerarPosicoes(self, item):
+        item = str(item)
         posicoes_hasheadas = []
         for i in range(self.num_hashes_k):
-            item_modificado = f"{item}{i}"
-            item_hash = hash(item_modificado)
+            item_hash = mmh3(item, seed=i)
             posicao = item_hash % self.tamanho_bits_m
             posicoes_hasheadas.append(posicao)
         return posicoes_hasheadas
@@ -44,17 +43,17 @@ class BloomFilter():
                 return False
         return True
     
-
-    def contemItensNaLista(self, itens):
-        quant_conhecidos = 0
-        quant_desconhecidos = 0
-        itens_conhecidos = []
-        itens_ignorados = []
-        for i in itens:
-            if self.contemItem(i):
-                quant_conhecidos += 1
-                itens_conhecidos.append(i)
-            else:
-                quant_desconhecidos += 1
-                itens_ignorados.append(i)
-        return quant_conhecidos, quant_desconhecidos, itens_conhecidos, itens_ignorados
+    # Após alguns testes, porém desativado.
+    # def contemItensNaLista(self, itens):
+    #     quant_conhecidos = 0
+    #     quant_desconhecidos = 0
+    #     itens_conhecidos = []
+    #     itens_ignorados = []
+    #     for i in itens:
+    #         if self.contemItem(i):
+    #             quant_conhecidos += 1
+    #             itens_conhecidos.append(i)
+    #         else:
+    #             quant_desconhecidos += 1
+    #             itens_ignorados.append(i)
+    #     return quant_conhecidos, quant_desconhecidos, itens_conhecidos, itens_ignorados

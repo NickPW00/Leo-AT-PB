@@ -1,6 +1,5 @@
 from bloom_filter import BloomFilter
 
-
 class Sist_Vigilancia_Digital():
     def __init__(self, n, p):
         self.bf = BloomFilter.via_itens_probabilidade(n, p)
@@ -22,7 +21,7 @@ class Sist_Vigilancia_Digital():
         resultado_preliminar = self.bf.contemItem(item)
 
         consulta_preliminar = "DEFINITIVAMENTE_DESCONHECIDO"
-        consulta_banco = "DISPENSADO"
+        consulta_banco = "DISPENSADA"
 
         if resultado_preliminar: # Só consulta banco se resultado preliminar vier True
             is_item_no_historico = item in self.historico_preliminar
