@@ -21,6 +21,7 @@ class BloomFilter():
         for item in itens:
             self.adicionarItem(item)
 
+
     def adicionarItem(self, item):
         posicoes = self._gerarPosicoes(item)
         for j in posicoes:
@@ -33,6 +34,7 @@ class BloomFilter():
             if self.bit_map[j] == False:
                 return False
         return True
+    
 
     def contemItensNaLista(self, itens):
         contador = 0
@@ -44,21 +46,6 @@ class BloomFilter():
         return contador, itens_encontrados
 
 
-# Criação do Bloom Filter
-bf = BloomFilter(1000, 7)
-
-# Adicioando Base
-bf.adicionarListaDeItens(palavras_inseridas)
-
-# Verificando se há falso negativo (Não pode haver)
-for i in palavras_inseridas:
-    if bf.contemItem(i) == False:
-        print("i")
-
-
-total, palavras = bf.contemItensNaLista(palavras_diferentes)
-print(total)
-print(palavras)
 
 
 
