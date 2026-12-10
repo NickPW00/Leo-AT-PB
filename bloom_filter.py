@@ -6,7 +6,7 @@ class BloomFilter():
     def __init__(self, m, k):
         self.tamanho_bits_m = m
         self.num_hashes_k = k
-        self.bit_map = [False for _ in range(m)]
+        self.bit_map = bytearray(((m+7)//8))
 
     @classmethod # n = numero de itens / p = possiblidade de falsos positivos
     def via_itens_probabilidade(cls, n, p):
@@ -19,7 +19,7 @@ class BloomFilter():
         item = str(item)
         posicoes_hasheadas = []
         for i in range(self.num_hashes_k):
-            item_hash = mmh3(item, seed=i)
+            item_hash = mmh3.hash(item, seed=i)
             posicao = item_hash % self.tamanho_bits_m
             posicoes_hasheadas.append(posicao)
         return posicoes_hasheadas
@@ -33,27 +33,13 @@ class BloomFilter():
     def adicionarItem(self, item):
         posicoes = self._gerarPosicoes(item)
         for j in posicoes:
-            self.bit_map[j] = True
+            self.bit_map[j >> 3] |= 1 << (j & 7)
 
 
     def contemItem(self, item):
         posicoes = self._gerarPosicoes(item)
         for j in posicoes:
-            if self.bit_map[j] == False:
+            if not bool(self.bit_map[j >> 3] & (1 << (j & 7))):
                 return False
         return True
-    
-    # Após alguns testes, porém desativado.
-    # def contemItensNaLista(self, itens):
-    #     quant_conhecidos = 0
-    #     quant_desconhecidos = 0
-    #     itens_conhecidos = []
-    #     itens_ignorados = []
-    #     for i in itens:
-    #         if self.contemItem(i):
-    #             quant_conhecidos += 1
-    #             itens_conhecidos.append(i)
-    #         else:
-    #             quant_desconhecidos += 1
-    #             itens_ignorados.append(i)
-    #     return quant_conhecidos, quant_desconhecidos, itens_conhecidos, itens_ignorados
+

@@ -1,19 +1,22 @@
 from bloom_filter import BloomFilter
 
+
 class Sist_Vigilancia_Digital():
     def __init__(self, n, p):
         self.bf = BloomFilter.via_itens_probabilidade(n, p)
-        self.consultas_feitas = []
         self.historico_preliminar = []
         self.quant_consultas = 0
         self.quant_verific_definitivas = 0
         self.quant_alarmes_falsos = 0
 
 
-    def carregarRegistrosHistoricos(self, historico):
-        self.bf.adicionarListaDeItens(historico)
-        self.historico_preliminar = []
-        return True
+    def carregarRegistrosHistoricos(self, caminho):
+        with open(caminho, encoding="utf-8") as arquivo:
+            for linha in arquivo:
+                item = linha.strip()
+                if item:
+                    self.bf.adicionarItem(item)
+                    # Adicionar depois também ao sqlite
 
 
     def consultaIndividual(self, item):
@@ -33,16 +36,14 @@ class Sist_Vigilancia_Digital():
             consulta_banco = "ENCONTRADO" if is_item_no_historico else "NAO_ENCONTRADO"
 
         resultado_consulta = [item, consulta_preliminar, consulta_banco]
-        self.consultas_feitas.append(resultado_consulta)
+
         return resultado_consulta
 
 
-    def consultaEmLotes(self, itens):
-        consulta_atual = []
-        for i in itens:
-            item = self.consultaIndividual(i)
-            consulta_atual.append(item)
-
-        return consulta_atual
-
-
+    def consultaEmLotes(self, caminho_consultas, caminho_saida):
+            with open(caminho_consultas, encoding="utf-8") as entrada, open(caminho_saida, "w", encoding="utf-8") as saida:
+                for linha in entrada:
+                    item = linha.strip()
+                    if item:
+                        item, preliminar, definitiva = self.consultaIndividual(item)
+                        saida.write(f"{item}\nClassificação: {preliminar}\nVerificação definitiva: {definitiva}\n\n")

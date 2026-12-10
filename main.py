@@ -1,25 +1,19 @@
 # Criacao do Bloom Filter
-from bloom_filter import BloomFilter
-from palavras import palavras_inseridas, palavras_diferentes
+import argparse
+from sistema_avaliador import Sist_Vigilancia_Digital
 
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("-n", "--capacidade", type=int, default=2_000_000)
+    parser.add_argument("-p", "--taxa-fp", type=float, default=0.01)
+    parser.add_argument("--historico", default="historico.txt")
+    parser.add_argument("--consultas", default="consultas.txt")
+    parser.add_argument("--saida", default="resultado.txt")
+    # parser.add_argument("--banco", default="historico.db")
+    args = parser.parse_args()
 
-bf = BloomFilter(1000, 7)
-bf2 = BloomFilter.via_itens_probabilidade(100, 0.005)
+    sistema = Sist_Vigilancia_Digital(args.n, args.p)
 
-# Adicioando Base
-bf.adicionarListaDeItens(palavras_inseridas)
-bf2.adicionarListaDeItens(palavras_inseridas)
-
-# Verificando se ha falso negativo (Nao pode haver)
-for i in palavras_inseridas:
-    if bf.contemItem(i) == False:
-        print("i")
-    if bf2.contemItem(i) == False:
-        print("i2")
-
-
-resultados1 = bf.contemItensNaLista(palavras_diferentes)
-resultados2 = bf2.contemItensNaLista(palavras_diferentes)
-print(resultados1[0], resultados1[1], resultados1[2])
-print(resultados2[0], resultados2[1], resultados2[2])
+    sistema.carregarRegistrosHistoricos(args.historico)
+    sistema.consultaEmLotes(args.consultas, args.saida)
 
