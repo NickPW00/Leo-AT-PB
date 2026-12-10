@@ -115,12 +115,12 @@ class Sist_Vigilancia_Digital():
         texto = (
         f"Parametros: m = {self.bf.tamanho_bits_m} bits, k = {self.bf.num_hashes_k}\n"
         f"Memória ocupada pela estrutura de verificação preliminar: {memoria_bytes / 1024**2:.2f} MB\n"
-        f"Tempo para processar os registros históricos: {self.tempo_registro}\n"
-        f"Tempo das {self.quant_consultas} consultas: {self.tempo_consultas}\n"
+        f"Tempo para processar os registros históricos: {self.tempo_registro:.2f}\n"
+        f"Tempo das {self.quant_consultas} consultas: {self.tempo_consultas:.2f}\n"
         f"Consultas dispensadas: {self.quant_dispensadas}\n"
         f"Verificações definitivas realizadas: {self.quant_verific_definitivas}\n"
         f"Alarmes falsos: {self.quant_alarmes_falsos}\n"
-        f"Taxa observada de alarmes falsos: {taxa_alarme_falso}\n"
+        f"Taxa observada de alarmes falsos: {taxa_alarme_falso:.4%}\n"
         )
 
         print(texto)
