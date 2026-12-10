@@ -42,4 +42,3 @@ class BloomFilter():
             if not bool(self.bit_map[j >> 3] & (1 << (j & 7))):
                 return False
         return True
-
