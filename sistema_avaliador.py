@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-from Sist_Vigi_Digital.bloom_filter import BloomFilter
-=======
 from bloom_filter import BloomFilter
->>>>>>> 14b77dd421a6ce51b6f1e078bf6ca1510778d724
 import sqlite3
 import time
 
@@ -116,7 +112,6 @@ class Sist_Vigilancia_Digital():
         taxa_alarme_falso = (self.quant_alarmes_falsos/desconhecidos) if desconhecidos else 0
 
         texto = (
-<<<<<<< HEAD
             f"Parametros: m = {self.bf.tamanho_bits_m} bits, k = {self.bf.num_hashes_k}\n"
             f"Memória ocupada pela estrutura de verificação preliminar: {memoria_bytes / 1024**2:.2f} MB\n"
             f"Tempo para processar os registros históricos: {self.tempo_registro:.2f} seg.\n"
@@ -129,17 +124,3 @@ class Sist_Vigilancia_Digital():
 
         print(texto)
         return texto
-=======
-        f"Parametros: m = {self.bf.tamanho_bits_m} bits, k = {self.bf.num_hashes_k}\n"
-        f"Memória ocupada pela estrutura de verificação preliminar: {memoria_bytes / 1024**2:.2f} MB\n"
-        f"Tempo para processar os registros históricos: {self.tempo_registro:.2f} seg.\n"
-        f"Tempo das {self.quant_consultas} consultas: {self.tempo_consultas:.2f} seg.\n"
-        f"Consultas dispensadas: {self.quant_dispensadas}\n"
-        f"Verificações definitivas realizadas: {self.quant_verific_definitivas}\n"
-        f"Alarmes falsos: {self.quant_alarmes_falsos}\n"
-        f"Taxa observada de alarmes falsos: {taxa_alarme_falso:.4%}\n"
-        )
-
-        print(texto)
-        return texto
->>>>>>> 14b77dd421a6ce51b6f1e078bf6ca1510778d724
