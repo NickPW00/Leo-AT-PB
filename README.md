@@ -12,7 +12,7 @@ Camada de verificação preliminar com **Filtro de Bloom** implementado do zero,
 | `bloom_filter.py` | Classe `BloomFilter` (bytearray + k hashes mmh3) |
 | `sistema_avaliador.py` | Repositório SQLite e o sistema de verificação |
 | `main.py` | Ponto de entrada (parâmetros via linha de comando) |
-| `gerar_dados.py` | Gera `historico.txt` e `consultas.txt` |
+| `gerador_dados.py` | Gera `historico.txt` e `consultas.txt` |
 
 ## Requisitos
 
@@ -27,7 +27,7 @@ pip install -r requirements.txt
 **1. Gerar os dados de teste** (2.000.000 históricos e 500.000 consultas, metade conhecidas e metade desconhecidas):
 
 ```bash
-python gerar_dados.py
+python gerador_dados.py
 ```
 
 **2. Rodar as configurações:**

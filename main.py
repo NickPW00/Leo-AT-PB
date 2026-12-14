@@ -6,7 +6,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=2_000_000)
     parser.add_argument("--p", type=float, default=0.01)
-    parser.add_argument("--teste", type=bool, default=False)
+    parser.add_argument("--teste", action="store_true")
     parser.add_argument("--historico", default="historico.txt")
     parser.add_argument("--consultas", default="consultas.txt")
     parser.add_argument("--saida", default="resultado.txt")
